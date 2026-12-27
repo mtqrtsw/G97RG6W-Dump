@@ -2,7 +2,20 @@
 This repository is dedicated to CIG G-97RG6W GPON terminal.
 
 >[!CAUTION]
->This repository is for **Research and Educational Purposes only**. I am **NOT RESPONSIBLE** for any issue being caused by it. CH341A programmer will not help.
+>**DISCLAIMER:**
+> - **I AM NOT RESPONSIBLE** to any damage caused by using any material in this repository.
+>
+> - This repository is for research and documentation only.
+>
+> - All information is provided "**AS IS**" without any warranty of accuracy, completeness or fitness for a particular purpose.
+>
+> - Make sure you legally own the device, not rental/loan or service agreements. Check the contract with your provider.
+>
+>I **DO NOT ENCOURAGE** unauthorized modification, circumvention of ISP restrictions or violation of contractual obligations.
+
+# License
+
+This repository is licensed under GNU General Public License version 3.0 (GNU GPLv3 for short). Please refer to [GNU website](https://www.gnu.org/licenses/gpl-3.0.html) or [this repository's license file](./LICENSE).
 
 # The Firmware
 
@@ -34,13 +47,11 @@ SoC: Realtek RTL9607C
 
 WiFi chip: RTL8192ER and RTL8812BRH
 
-SPI Flash: Winbond W25N01GVZEIR 1Gbit (128MB)
+SPI NAND Flash: Winbond W25N01GVZEIR 1Gbit (128MB)
 
 # Miscellaneous
-CIG G-97RG6W is a OEM GPON manufactured for ISP (Eg. FPT Telecommunication), its firmware is nowhere to be found when it comes to update, ISP might push their update via specific management protocol (Eg. TR-069).
+CIG G-97RG6W is an OEM GPON terminal manufactured for ISP (Eg. FPT Telecom), its firmware is nowhere to be found when it comes to update, ISP might push their update via specific management protocol (Eg. TR-069).
 
-On SPI NAND Flash, there is something called ECC (Error Correction Code), it is used to find and repair bad sectors on the chip. CH341A could not be able to read full OOB or keep metadata parameters.
+On SPI NAND Flash, there is something called ECC (Error Correction Code), it is used to find and repair bad sectors on the chip. CH341A may not be able to read full OOB or keep metadata parameters.
 
 Some ISPs allow user to access shell easily, most common method is via telnet, you can enable it in web management page, also telnet credentials can be modified.
-
-Make sure that your device is not in your ISP contract, violation of contract terms may bring you troubles (*do not ignore this if your device is in the contract*)
