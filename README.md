@@ -19,7 +19,7 @@ This repository is licensed under GNU General Public License version 3.0 (GNU GP
 
 # The Firmware
 
-Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, either it has non-repairable sectors or insufficient permission.
+Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, either it has bad sectors or I have insufficient permission (`root` account, but not everything is accessible *I guess*).
 
 | Partition | Block Size | Name | Binwalk output |
 | :--- | :--- | :--- | :--- |
@@ -55,3 +55,5 @@ CIG G-97RG6W is an OEM GPON terminal manufactured for ISP (Eg. FPT Telecom), its
 On SPI NAND Flash, there is something called ECC (Error Correction Code), it is used to find and repair bad sectors on the chip. CH341A may not be able to read full OOB or keep metadata parameters.
 
 Some ISPs allow user to access shell easily, most common method is via telnet, you can enable it in web management page, also telnet credentials can be modified.
+
+SSH might not work, check the device yourself whether if it allows password login or not.
