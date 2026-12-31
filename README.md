@@ -56,4 +56,4 @@ On SPI NAND Flash, there is something called ECC (Error Correction Code), it is 
 
 Some ISPs allow user to access shell easily, most common method is via telnet, you can enable it in web management page, also telnet credentials can be modified.
 
-SSH might not work, check the device yourself whether if it allows password login or not.
+SSH might not work, check the device yourself whether it allows password login or not. You may find it difficult to use telnet but trust me, SSH is not so good in these devices
