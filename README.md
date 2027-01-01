@@ -110,6 +110,8 @@ WiFi chip: RTL8192ER and RTL8812BRH
 
 SPI NAND Flash: Winbond W25N01GVZEIR 1Gbit (128MB)
 
+Ethernet Isolation trasformer module: U&T UTG48T03
+
 # Miscellaneous
 CIG G-97RG6W is an OEM GPON terminal manufactured for ISP (Eg. FPT Telecom), its firmware is nowhere to be found when it comes to update, ISP might push their update via specific management protocol (Eg. TR-069).
 
