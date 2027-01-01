@@ -13,6 +13,10 @@ This repository is dedicated to CIG G-97RG6W GPON terminal.
 >
 >I **DO NOT ENCOURAGE** unauthorized modification, circumvention of ISP restrictions or violation of contractual obligations.
 
+
+>[!Warning]
+> Two tables below is not perfectly correct, you might want to double check with your device's firmware.
+
 # License
 
 This repository is licensed under GNU General Public License version 3.0 (GNU GPLv3 for short). Please refer to [GNU website](https://www.gnu.org/licenses/gpl-3.0.html) or [this repository's license file](./LICENSE).
@@ -38,8 +42,65 @@ Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, e
 | `mtdblock12` | 00500000 | linux | ```uImage header, header size: 64 bytes, header CRC: 0xC784EBDC, created: 2022-06-20 09:09:12, image size: 2835781 bytes, Data Address: 0x80000000, Entry Point: 0x80000000, data CRC: 0xEA7D722B, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux Kernel Image  [rg6w065]" ; LZMA compressed data, properties: 0x5D, dictionary size: 16777216 bytes, uncompressed size: 10196864 bytes``` |
 | `mtdblock13` | 01c00000 | rootfs | ```Squashfs filesystem, little endian, version 4.0, compression:xz, size: 16956282 bytes, 1205 inodes, blocksize: 131072 bytes, created: 2022-06-30 02:56:47 ; xz compressed data ; ESP Image (ESP32): segment count: 3, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x102bb64, hash: none``` |
 
->[!Warning]
-> The table above is not perfectly correct, you might want to double check with your device's firmware.
+# U-boot
+I have tried clock shorting method on SPI NAND, but it immediately returns to boot sequence after I pull the probe. I managed to get some commands here:
+
+| Command | Usage |
+| :--- | :--- |
+| ? | Alias for 'help' |
+| base | Print or set address offset |
+| bdinfo | Print Board Info structure |
+| boot | Boot default, i.e., run 'bootcmd' |
+| bootd | Boot default, i.e., run 'bootcmd' |
+| bootm | Boot application image from memory |
+| bootp | Boot image via network using BOOTP/TFTP protocol
+| btg | Bus traffic generator sub-system |
+| cmp | Memory compare
+| coninfo | Print console devices and information |
+| cp | Memory copy |
+| crc32 | Checksum calculation |
+| echo | Echo args to console |
+| editenv | Edit environment variable |
+| eeprom | EEPROM sub-system |
+| env | Environment handling commands |
+| exit | Exit script|
+| false | Do nothing, unsuccessfully |
+| go | Start application at address 'addr' |
+| help | Print command description/usage | 
+| iminfo | Print header information for application image |
+| imxtract | Extract a part of a multi-image |
+| itest | Return true/false on integer compare |
+| loadb | Load binary file over serial line (kermit mode) |
+| loads | Load S-Record file over serial line |
+| loady | Load binary file over serial line (ymodem mode) |
+| loop | Infinite loop on address range | 
+| md | Memory display |
+| mdram_test | Do DRAM test. |
+| mm | Memory modify (auto-incrementing address) |
+| msnaf_test | Do spi-nand flash test. |
+| mtest | Simple RAM read/write test |
+| mw | Memory write (fill) | 
+| nand_badblock | Test/Set block health status |
+| nm | Memory modify (constant address) |
+| printenv | Print environment variables |
+| reset | Perform RESET of the CPU |
+| reset_all | Perform whole chip RESET of the CPU |
+| reset_sw | Perform software RESET |
+| run | Run commands in an environment variable |
+| saveenv | Save environment variables to persistent storage |
+| setenv | Set environment variables |
+| showvar | Print local hushshell variables |
+| sleep | Delay execution for some time |
+| source | Run script from memory |
+| spi_nand | SPI-NAND sub-system |
+| test | Minimal test like /bin/sh |
+| tftpboot | Boot image via network using TFTP protocol |
+| true | Do nothing, successfully |
+| upgdimage | Upgrade runtime image via network using TFTP protocol |
+| upimgtar | Update kernel and rootfs by tar format on luna platform |
+| upvmimg | Update kernel and rootfs by vmimg format on luna platform |
+| version | Print monitor, compiler and linker version |
+
 
 # Hardware Specs
 
