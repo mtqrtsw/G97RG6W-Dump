@@ -45,61 +45,61 @@ Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, e
 # U-boot
 I have tried clock shorting method on SPI NAND, but it immediately returns to boot sequence after I pull the probe. I managed to get some commands here:
 
-| Command | Usage |
+| U-boot Command | Usage |
 | :--- | :--- |
-| ? | Alias for 'help' |
-| base | Print or set address offset |
-| bdinfo | Print Board Info structure |
-| boot | Boot default, i.e., run 'bootcmd' |
-| bootd | Boot default, i.e., run 'bootcmd' |
-| bootm | Boot application image from memory |
-| bootp | Boot image via network using BOOTP/TFTP protocol
-| btg | Bus traffic generator sub-system |
-| cmp | Memory compare
-| coninfo | Print console devices and information |
-| cp | Memory copy |
-| crc32 | Checksum calculation |
-| echo | Echo args to console |
-| editenv | Edit environment variable |
-| eeprom | EEPROM sub-system |
-| env | Environment handling commands |
-| exit | Exit script|
-| false | Do nothing, unsuccessfully |
-| go | Start application at address 'addr' |
-| help | Print command description/usage | 
-| iminfo | Print header information for application image |
-| imxtract | Extract a part of a multi-image |
-| itest | Return true/false on integer compare |
-| loadb | Load binary file over serial line (kermit mode) |
-| loads | Load S-Record file over serial line |
-| loady | Load binary file over serial line (ymodem mode) |
-| loop | Infinite loop on address range | 
-| md | Memory display |
-| mdram_test | Do DRAM test. |
-| mm | Memory modify (auto-incrementing address) |
-| msnaf_test | Do spi-nand flash test. |
-| mtest | Simple RAM read/write test |
-| mw | Memory write (fill) | 
-| nand_badblock | Test/Set block health status |
-| nm | Memory modify (constant address) |
-| printenv | Print environment variables |
-| reset | Perform RESET of the CPU |
-| reset_all | Perform whole chip RESET of the CPU |
-| reset_sw | Perform software RESET |
-| run | Run commands in an environment variable |
-| saveenv | Save environment variables to persistent storage |
-| setenv | Set environment variables |
-| showvar | Print local hushshell variables |
-| sleep | Delay execution for some time |
-| source | Run script from memory |
-| spi_nand | SPI-NAND sub-system |
-| test | Minimal test like /bin/sh |
-| tftpboot | Boot image via network using TFTP protocol |
-| true | Do nothing, successfully |
-| upgdimage | Upgrade runtime image via network using TFTP protocol |
-| upimgtar | Update kernel and rootfs by tar format on luna platform |
-| upvmimg | Update kernel and rootfs by vmimg format on luna platform |
-| version | Print monitor, compiler and linker version |
+| `?` | Alias for 'help' |
+| `base` | Print or set address offset |
+| `bdinfo` | Print Board Info structure |
+| `boot` | Boot default, i.e., run 'bootcmd' |
+| `bootd` | Boot default, i.e., run 'bootcmd' |
+| `bootm` | Boot application image from memory |
+| `bootp` | Boot image via network using BOOTP/TFTP protocol
+| `btg` | Bus traffic generator sub-system |
+| `cmp` | Memory compare
+| `coninfo` | Print console devices and information |
+| `cp` | Memory copy |
+| `crc32` | Checksum calculation |
+| `echo` | Echo args to console |
+| `editenv` | Edit environment variable |
+| `eeprom` | EEPROM sub-system |
+| `env` | Environment handling commands |
+| `exit` | Exit script|
+| `false` | Do nothing, unsuccessfully |
+| `go` | Start application at address 'addr' |
+| `help` | Print command description/usage | 
+| `iminfo` | Print header information for application image |
+| `imxtract` | Extract a part of a multi-image |
+| `itest` | Return true/false on integer compare |
+| `loadb` | Load binary file over serial line (kermit mode) |
+| `loads` | Load S-Record file over serial line |
+| `loady` | Load binary file over serial line (ymodem mode) |
+| `loop` | Infinite loop on address range | 
+| `md` | Memory display |
+| `mdram_test` | Do DRAM test. |
+| `mm` | Memory modify (auto-incrementing address) |
+| `msnaf_test` | Do spi-nand flash test. |
+| `mtest` | Simple RAM read/write test |
+| `mw` | Memory write (fill) | 
+| `nand_badblock` | Test/Set block health status |
+| `nm` | Memory modify (constant address) |
+| `printenv` | Print environment variables |
+| `reset` | Perform RESET of the CPU |
+| `reset_all` | Perform whole chip RESET of the CPU |
+| `reset_sw` | Perform software RESET |
+| `run` | Run commands in an environment variable |
+| `saveenv` | Save environment variables to persistent storage |
+| `setenv` | Set environment variables |
+| `showvar` | Print local hushshell variables |
+| `sleep` | Delay execution for some time |
+| `source` | Run script from memory |
+| `spi_nand` | SPI-NAND sub-system |
+| `test` | Minimal test like /bin/sh |
+| `tftpboot` | Boot image via network using TFTP protocol |
+| `true` | Do nothing, successfully |
+| `upgdimage` | Upgrade runtime image via network using TFTP protocol |
+| `upimgtar` | Update kernel and rootfs by tar format on luna platform |
+| `upvmimg` | Update kernel and rootfs by vmimg format on luna platform |
+| `version` | Print monitor, compiler and linker version |
 
 
 # Hardware Specs
