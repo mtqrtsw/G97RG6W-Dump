@@ -43,7 +43,9 @@ Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, e
 | `mtdblock13` | 01c00000 | rootfs | ```Squashfs filesystem, little endian, version 4.0, compression:xz, size: 16956282 bytes, 1205 inodes, blocksize: 131072 bytes, created: 2022-06-30 02:56:47 ; xz compressed data ; ESP Image (ESP32): segment count: 3, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x102bb64, hash: none``` |
 
 # U-boot
-I have tried clock shorting method on SPI NAND, but it immediately returns to boot sequence after I pull the probe. I managed to get some commands here:
+I have tried clock shorting method on SPI NAND, but it immediately returns to boot sequence after I pull the probe.
+
+The device wants a specific hexdecimal bytes, which is `0x1B 0x1D 0x0F 0x0B` in order to get into u-boot.
 
 | U-boot Command | Usage |
 | :--- | :--- |
@@ -101,6 +103,80 @@ I have tried clock shorting method on SPI NAND, but it immediately returns to bo
 | `upvmimg` | Update kernel and rootfs by vmimg format on luna platform |
 | `version` | Print monitor, compiler and linker version |
 
+# U-boot env variables
+
+>[!Important]
+>These ENV variables is changed because I bricked it, you can use it as reference.
+
+```
+activeimage=imageb
+adminen=1
+b0=setenv bootargs ${bootargs_base} ${mtdparts0};spi_nand read ${freeAddr} ${fl}
+b1=setenv bootargs ${bootargs_base} ${mtdparts1};spi_nand read ${freeAddr} ${fl}
+baudrate=115200
+boot_by_commit=if itest.s ${sw_commit} == 0;then run set_act0;run b0;else run si
+boot_by_tryactive=if itest.s ${sw_tryactive} == 0;then setenv sw_tryactive 2;sei
+bootargs= root=/dev/mtdblock9
+bootargs_base=console=ttyS0,115200
+bootcmd=mw b8000600 0;setenv bootargs console=ttyS0,115200 mtdparts=spinand:1280
+bootdelay=3
+bootfile=uImage
+bootpth=flash
+en_wdt=mw b8003268 e7c00000
+erase_cfgfs=spi_nand erase ${fl_cfgfs} ${fl_cfgfs_sz}
+erase_env=spi_nand erase ${fl_env} ${fl_env_sz} && spi_nand erase ${fl_env2} ${}
+eth1addr=FF:FF:FF:FF:FF:FF
+ethact=LUNA GMAC
+ethaddr=FF:FF:FF:FF:FF:FF
+fl_boot_sz=140000
+fl_cfgfs=400000
+fl_cfgfs_sz=200000
+fl_env=200000
+fl_env2=300000
+fl_env_sz=100000
+fl_kernel1=800000
+fl_kernel1_sz=500000
+fl_kernel2=2900000
+fl_kernel2_sz=500000
+fl_rootfs1=d00000
+fl_rootfs1_sz=1c00000
+fl_rootfs2=2e00000
+fl_rootfs2_sz=1c00000
+freeAddr=83000000
+ftfp_base=83c40000
+fx1000_init=mw bb000084 00000048
+gatewayip=255.255.255.255
+ipaddr=255.255.255.255
+kernel_img=uImage
+mtdparts0=mtdparts=spinand:1280K(Boot1),768K(Boot2),1M(eeprom2),1M(eeprom1),2M(7
+mtdparts1=mtdparts=spinand:1280K(Boot1),768K(Boot2),1M(eeprom2),1M(eeprom1),2M(9
+mupgrade_en=1
+netmask=255.255.255.255
+rd_upk=echo @@@@@ Warning!!! This is RD command! @@@@@; tftp ${ftfp_base} ${ker}
+rd_upk1=echo @@@@@ Warning!!! This is RD command! @@@@@; tftp ${ftfp_base} ${ke}
+rd_upr=echo @@@@@ Warning!!! This is RD command! @@@@@; tftp ${ftfp_base} ${roo}
+rd_upr1=echo @@@@@ Warning!!! This is RD command! @@@@@; tftp ${ftfp_base} ${ro}
+rootfs_img=squashfs.img.crc
+serverip=255.255.255.255
+set_act0=if itest.s ${sw_active} != 0;then setenv sw_active 0;saveenv;fi
+set_act1=if itest.s ${sw_active} != 1;then setenv sw_active 1;saveenv;fi
+sgmii_init=mw bb000084 00000044
+stderr=serial
+stdin=serial
+stdout=serial
+sw_active=0
+sw_commit=0
+sw_tryactive=2
+sw_version0=0
+sw_version1=0
+uboot_img=encode_uboot.img
+upb=tftp ${ftfp_base} ${uboot_img} && crc32 ${fileaddr} ${filesize} && spi_nand}
+upgdstatus=1
+upgdtest=1
+upt=tftp 80000000 img.tar && upimgtar ${fileaddr} ${filesize}
+upv=tftp 80000000 vm.img;upvmimg ${fileaddr}
+yu=loady 80000000 && cp.b 80000000 81000000 ${filesize} && cmp.b 80000000 81000}
+```
 
 # Hardware Specs
 
