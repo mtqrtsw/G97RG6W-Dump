@@ -110,6 +110,8 @@ WiFi chip: RTL8192ER and RTL8812BRH
 
 SPI NAND Flash: Winbond W25N01GVZEIR 1Gbit (128MB)
 
+DRAM: 256MB
+
 Ethernet Isolation trasformer module: U&T UTG48T03
 
 # Miscellaneous
