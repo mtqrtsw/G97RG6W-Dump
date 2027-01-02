@@ -13,10 +13,14 @@ This repository is dedicated to CIG G-97RG6W GPON terminal.
 > - Make sure you legally own the device, not rental/loan or service agreements. Check the contract with your provider.
 >
 >I **DO NOT ENCOURAGE** unauthorized modification, circumvention of ISP restrictions or violation of contractual obligations.
+>
+>You can use [my firmware dump](../../releases) as the final choice if your device's firmware gone wrong, but first, **CREATE A BACKUP OF YOUR EEPROM1 AND EEPROM2** since it carries **ENVIRONMENT VARIABLES, MAC ADDRESS and DEVICE'S CREDENTIALS**
+>
+>**YOU ARE ON YOURSELF IF ANYTHING GOES OFF, I DO NOT HAVE ANY RESPONSIBILITY TO ASSIST YOU ON CLEANING YOUR MESS**
 
 
 >[!Warning]
-> Two tables below is not perfectly correct, you might want to double check with your device's firmware.
+> Three tables below is not perfectly correct, you might want to double check with your device's firmware.
 
 # License
 
