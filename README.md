@@ -34,8 +34,8 @@ Device has 14 partitions, unfortunately I cannot pull `mtdblock0` from device, e
 | :--- | :--- | :--- | :--- |
 | `mtdblock0` | 00140000 | Boot1 | *Not available* |
 | `mtdblock1` | 000c0000 | Boot2 | ```uImage header, header size: 64 bytes, header CRC: 0x7700E91E, created: 2019-11-04 10:20:05, image size: 76124 bytes, Data Address: 0x83C00000, Entry Point: 0x83C00000, data CRC: 0x40953419, OS: Firmware, CPU: MIPS, image type: Firmware Image, compression type: lzma, image name: "U-Boot 2011.12.NA-svn133431 for " ; uImage header, header size: 64 bytes, header CRC: 0x7700E91E, created: 2019-11-04 10:20:05, image size: 76124 bytes, Data Address: 0x83C00000, Entry Point: 0x83C00000, data CRC: 0x40953419, OS: Firmware, CPU: MIPS, image type: Firmware Image, compression type: lzma, image name: "U-Boot 2011.12.NA-svn133431 for "``` |
-| `mtdblock2` | 00100000 | eepromm2 | **Blank* |
-| `mtdblock3` | 00100000 | eepromm1 | **Blank* |
+| `mtdblock2` | 00100000 | eepromm2 | *Environment variables, MAC Address & credentials* |
+| `mtdblock3` | 00100000 | eepromm1 | *Environment variables, MAC Address & credentials* |
 | `mtdblock4` | 00200000 | Config1 | ```JFFS2 filesystem, big endian``` |
 | `mtdblock5` | 00200000 | Config2 | ```JFFS2 filesystem, big endian``` |
 | `mtdblock6` | 00500000 | KernelA | ```uImage header, header size: 64 bytes, header CRC: 0xC784EBDC, created: 2022-06-20 09:09:12, image size: 2835781 bytes, Data Address: 0x80000000, Entry Point: 0x80000000, data CRC: 0xEA7D722B, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux Kernel Image  [rg6w065]" ; LZMA compressed data, properties: 0x5D, dictionary size: 16777216 bytes, uncompressed size: 10196864 bytes``` |
