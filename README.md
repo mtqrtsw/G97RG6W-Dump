@@ -1,4 +1,5 @@
 # Overview
+
 This repository is dedicated to CIG G-97RG6W GPON terminal.
 
 >[!CAUTION]
@@ -177,6 +178,25 @@ upt=tftp 80000000 img.tar && upimgtar ${fileaddr} ${filesize}
 upv=tftp 80000000 vm.img;upvmimg ${fileaddr}
 yu=loady 80000000 && cp.b 80000000 81000000 ${filesize} && cmp.b 80000000 81000}
 ```
+
+# Partition scheme
+
+| Start address | End address | Partition Name |
+| :--- | :--- | :--- |
+| 0x000000000000 | 0x000000140000 | `Boot1` |
+| 0x000000140000 | 0x000000200000 | `Boot2` |
+| 0x000000200000 | 0x000000300000 | `eeprom2` |
+| 0x000000300000 | 0x000000400000 | `eeprom1` |
+| 0x000000400000 | 0x000000600000 | `Config1` |
+| 0x000000600000 | 0x000000800000 | `Config2` |
+| 0x000000800000 | 0x000000d00000 | `KernelA` |
+| 0x000000d00000 | 0x000002900000 | `ImageA` |
+| 0x000002900000 | 0x000002e00000 | `KernelB` |
+| 0x000002e00000 | 0x000004a00000 | `ImageB` |
+| 0x000004a00000 | 0x000005e00000 | `OsgiA` |
+| 0x000005e00000 | 0x000007200000 | `OsgiB` |
+| 0x000000800000 | 0x000000d00000 | `linux` |
+| 0x000000d00000 | 0x000002900000 | `rootfs` |
 
 # Hardware Specs
 
